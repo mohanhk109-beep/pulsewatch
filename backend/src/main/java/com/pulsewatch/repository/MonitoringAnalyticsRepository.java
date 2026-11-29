@@ -62,3 +62,17 @@ public class MonitoringAnalyticsRepository {
                 summary.get("averageResponseTimeMs", Double.class));
     }
 }
+/*
+SELECT
+    COUNT(*) AS total_checks,
+    SUM(successful_expression) AS successful_checks,
+    SUM(failed_expression) AS failed_checks,
+    AVG(response_time_ms) AS average_response_time
+FROM monitoring_results
+JOIN monitored_apis ...
+JOIN app_users ...
+WHERE monitored_api_id = 5
+AND owner_id = 10
+AND checked_at >= :from
+AND checked_at <= :to;
+*/
